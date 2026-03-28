@@ -1,0 +1,133 @@
+﻿
+@{
+    Layout = null;
+}
+
+<header>
+    <!-- TOP HEADER -->
+    <div id="top-header">
+        <div class="container">
+            <ul class="header-links pull-left">
+                <li><a href="#"><i class="fa fa-phone"></i> 0961148271</a></li>
+                <li><a href="#"><i class="fa fa-envelope-o"></i> ngocduongspkt@gmail.com</a></li>
+                <li><a href="#"><i class="fa fa-map-marker"></i> 93 Hàm Tử</a></li>
+            </ul>
+            @{
+                var session = Session["cus_Name"];
+            }
+            @if (session == null)
+            {
+                <ul class="header-links pull-right">
+                    <li><a href="/Account/Login"><i class="fa fa-user-o"></i> Login</a></li>
+                </ul>
+            }
+            else
+            {
+                <ul class="header-links pull-right">
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Xin chào @Session["cus_Name"]</a>
+                        <div class="dropdown-content">
+                            <a href="/Account/Edit?id=@Session["cus_id"]">Edit &nbsp;</a>
+                            <a href="/Account/Logout">Logout</a>
+                        </div>
+                    </li>
+                </ul>
+            }
+
+        </div>
+    </div>
+    <!-- /TOP HEADER -->
+    <!-- MAIN HEADER -->
+    <div id="header">
+        <!-- container -->
+        <div class="container">
+            <!-- row -->
+            <div class="row">
+                <!-- LOGO -->
+                <div class="col-md-3">
+                    <div class="header-logo">
+                        <a href="#" class="logo">
+                            <img src="~/Assets/Home/img/logo.png" alt="">
+                        </a>
+                    </div>
+                </div>
+                <!-- /LOGO -->
+                <!-- SEARCH BAR -->
+                <div class="col-md-6">
+                    <div class="header-search">
+                        <form action="~/Product/Store">
+                            <select class="input-select">
+                                <option value="0"></option>
+                            </select>
+                            <input id="search" name="searchString" class="input" placeholder="Search here">
+                            <button class="search-btn" type="submit">Search</button>
+                        </form>
+                    </div>
+                </div>
+                <!-- /SEARCH BAR -->
+                <!-- ACCOUNT -->
+                <div class="col-md-3 clearfix">
+                    <div class="header-ctn">
+                        <!-- Wishlist -->
+                        <div>
+                            <a href="#">
+                                <i class="fa fa-heart-o"></i>
+                                <span>Your Wishlist</span>
+                                <div class="qty">2</div>
+                            </a>
+                        </div>
+                        <!-- /Wishlist -->
+                        <!-- Cart -->
+                        <div class="dropdown">
+                            <a class="dropdown-toggle" data-toggle="dropdown" aria-expanded="true">
+                                <i class="fa fa-shopping-cart"></i>
+                                <span>Your Cart</span>
+                                <div class="qty">3</div>
+                            </a>
+                            <div class="cart-dropdown">
+                                <div class="cart-list">
+
+                                    <div class="product-widget">
+                                        <div class="product-img">
+                                            <img src="#" alt="Sample Image" style="height:50px;width:100px;" />
+                                        </div>
+                                        <div class="product-body">
+                                            <h3 class="product-name"><a href="#">Name</a></h3>
+                                            <h4 class="product-price"><span class="qty">Quantity</span> $</h4>
+                                        </div>
+                                        <button class="delete"><i class="fa fa-close"></i></button>
+                                    </div>
+
+                                </div>
+                                <div class="cart-summary">
+
+                                    <small>3 Item(s) selected</small>
+                                    <h5>SUBTOTAL: $</h5>
+                                </div>
+                                <div class="cart-btns">
+                                    <a href="/Cart/Index">View Cart</a>
+                                    <a href="#">Checkout  <i class="fa fa-arrow-circle-right"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /Cart -->
+                        <!-- Menu Toogle -->
+                        <div class="menu-toggle">
+                            <a href="#">
+                                <i class="fa fa-bars"></i>
+                                <span>Menu</span>
+                            </a>
+                        </div>
+                        <!-- /Menu Toogle -->
+                    </div>
+                </div>
+                <!-- /ACCOUNT -->
+            </div>
+            <!-- row -->
+        </div>
+        <!-- container -->
+    </div>
+    <!-- /MAIN HEADER -->
+    <!-- Logout Modal-->
+
+</header>
